@@ -1,0 +1,18 @@
+{
+  "name": "مستر أحمد سالم — اختبر نفسك",
+  "short_name": "اختبر نفسك",
+  "description": "أسئلة مستر أحمد سالم في الإنجليزي: اختار الصف والوحدة، جاوب، واتصحح فوراً.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4efec",
+  "theme_color": "#f4efec",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
