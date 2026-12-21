@@ -1,5 +1,5 @@
 /* Service worker: keeps the app usable offline after the first visit. */
-const CACHE = "quiz-v2";
+const CACHE = "quiz-v3";
 const SHELL = [
   "./",
   "./index.html",
@@ -7,7 +7,9 @@ const SHELL = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
-  "./icons/apple-touch-icon.png"
+  "./icons/apple-touch-icon.png",
+  "./fonts/alex-arabic.woff2",
+  "./fonts/alex-latin.woff2"
 ];
 
 self.addEventListener("install", (event) => {
