@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f4efec">
+<title>اختبر نفسك في الإنجليزي — مستر أحمد سالم</title>
+<style>
+:root{
+  --ink:#251f21; --ink2:#585254; --ink4:#c0bebf; --hairline:#eae9ea;
+  --teal:#73a89a; --red:#ed313e; --sand:#f4efec; --page:#fff; --raised:#f7f4f3;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--sand); color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
+  font-size:16px; line-height:1.5;
+  -webkit-text-size-adjust:100%;
+  padding:14px 12px 24px;
+}
+.wrap{max-width:640px;margin:0 auto}
+.card{background:var(--page);border-radius:22px;padding:22px 18px 18px;box-shadow:0 1px 2px rgba(37,31,33,.06),0 12px 30px rgba(37,31,33,.05)}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--hairline);margin-bottom:18px}
+.brand-name{margin:0;font-size:15px;font-weight:700;color:var(--ink)}
+.brand-sub{margin:0;font-size:13px;color:var(--ink2)}
+.foot{margin-top:18px;padding-top:14px;border-top:1px solid var(--hairline);font-size:13px;color:var(--ink2);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+h1{font-size:26px;line-height:1.25;margin:0 0 6px;font-weight:700}
+.fact{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--teal)}
+.intro{margin:0 0 4px;font-size:15px;line-height:1.65;color:var(--ink2)}
+h2{font-size:19px;margin:0 0 12px;font-weight:700}
+section{margin-top:26px}
+section:first-of-type{margin-top:22px}
+
+/* grade tabs */
+.grades{display:flex;gap:8px}
+.grade{flex:1 1 0;min-height:48px;padding:10px 12px;border:1px solid var(--hairline);border-radius:999px;background:transparent;color:var(--ink2);font:inherit;font-size:14px;cursor:pointer}
+.grade[aria-selected="true"]{border-color:var(--teal);color:var(--ink);font-weight:700;box-shadow:inset 0 0 0 1px var(--teal)}
+
+/* unit buttons */
+.units{display:grid;gap:10px}
+.unit{display:block;width:100%;min-height:84px;padding:14px 16px;border:1px solid var(--hairline);border-radius:16px;background:transparent;font:inherit;text-align:start;cursor:pointer}
+.unit:hover{border-color:var(--ink4)}
+.unit-top{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--ink2)}
+.unit-title{display:block;margin-top:6px;font-size:17px;font-weight:700;color:var(--ink);text-align:left}
+.unit-ar{display:block;margin-top:2px;font-size:14px;color:var(--ink2)}
+
+/* quiz */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--ink2)}
+.back{min-height:44px;padding:0 4px;border:0;background:transparent;color:var(--ink2);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+.counter{font-weight:700;color:var(--ink)}
+.live{color:var(--teal);font-weight:700}
+.track{display:flex;direction:rtl;gap:4px;margin:8px 0 18px}
+.seg{flex:1 1 0;height:6px;border-radius:3px;background:var(--hairline)}
+.seg.ok{background:var(--teal)}
+.seg.no{background:var(--red)}
+.seg.now{box-shadow:inset 0 0 0 2px var(--ink)}
+
+.qcard{border:1px solid var(--hairline);border-radius:20px;padding:18px 16px}
+.stem{margin:0;font-size:18px;line-height:28px;font-weight:600;color:var(--ink);text-align:left}
+.stem.small{font-size:15px;line-height:23px}
+.blank{display:inline-block;width:56px;border-bottom:2px solid var(--ink4);vertical-align:baseline}
+
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:12px 14px;border:1px solid var(--hairline);border-radius:14px;background:transparent;color:var(--ink);font:inherit;font-size:15px;line-height:22px;text-align:left;cursor:pointer}
+.opt:disabled{cursor:default}
+.opt.correct{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal);background:rgba(115,168,154,.12)}
+.opt.wrong{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red);background:rgba(237,49,62,.08)}
+.opt.quiet{opacity:.45}
+.letter{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--raised);color:var(--ink2);font-size:12px;font-weight:700}
+.opt.correct .letter{background:var(--teal);color:#fff}
+.opt.wrong .letter{background:var(--red);color:#fff}
+.opt-text{flex:1 1 auto}
+.mark{flex:0 0 auto;font-size:16px;font-weight:700}
+.opt.correct .mark{color:var(--teal)}
+.opt.wrong .mark{color:var(--red)}
+.feedback{min-height:22px;margin-top:12px;font-size:14px;font-weight:700}
+.good{color:var(--teal)}
+.bad{color:var(--red)}
+
+.primary,.secondary{width:100%;min-height:52px;border-radius:14px;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.primary{border:0;background:var(--ink);color:#fff;margin-top:16px}
+.secondary{border:1px solid var(--hairline);background:transparent;color:var(--ink);margin-top:10px}
+
+/* result */
+.result{text-align:center;padding:8px 0 4px}
+.result-label{margin:0;font-size:13px;color:var(--ink2)}
+.score{margin:6px 0 0;font-size:64px;line-height:1;font-weight:800;color:var(--ink)}
+.score span{font-size:22px;font-weight:500;color:var(--ink4)}
+.percent{margin:6px 0 0;font-size:16px;font-weight:700;color:var(--teal)}
+.verdict{margin:10px auto 0;max-width:30ch;font-size:15px;line-height:24px;color:var(--ink2)}
+
+.review-item{border-top:1px solid var(--hairline);padding:14px 0}
+.review-item:first-child{border-top:0}
+.review-line{display:flex;align-items:baseline;gap:8px;margin:8px 0 0;font-size:14px;line-height:21px;text-align:left}
+.review-tag{flex:0 0 auto;font-weight:700}
+.review-tag.correct{color:var(--teal)}
+.review-tag.wrong{color:var(--red)}
+
+@media (min-width:768px){
+  body{padding:28px 20px 40px}
+  .card{padding:30px 34px 26px}
+  .grades{max-width:480px}
+  .units{grid-template-columns:1fr 1fr}
+  .stem{font-size:20px;line-height:30px}
+  h1{font-size:30px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <header class="brand">
+      <p class="brand-name">مستر أحمد سالم</p>
+      <p class="brand-sub">English · إعدادي وثانوي</p>
+    </header>
+    <main id="app"></main>
+    <footer class="foot">
+      <span>الأسئلة من كتب مستر أحمد سالم</span>
+      <span dir="ltr">01070753303</span>
+    </footer>
+  </div>
+</div>
+<script>
+const DATA = [{"id":"b2","name":"تانية بكالوريا","short":"تانية بكالوريا","units":[{"n":1,"title":"Living Well in a Complex World","titleAr":"الحياة الطيبة في عالم معقد","questions":[{"q":"Schools should .............. awareness of mental health instead of ignoring it","o":["rise","arise","raise","lift"],"a":2},{"q":"Social media often .............. unrealistic expectations about beauty","o":["makes","sets","takes","does"],"a":1},{"q":"She felt .............. before the exam and could not sleep","o":["neutral","measurable","anxious","curated"],"a":2},{"q":"The app .............. tracks your screen time is completely free","o":["who","which","where","whose"],"a":1},{"q":"If you .............. enough sleep, you will feel better tomorrow","o":["got","would get","get","had got"],"a":2},{"q":"The book is about a girl .............. parents moved to Cairo","o":["which","where","who","whose"],"a":3},{"q":"He is not .............. of how much time he spends online","o":["sure","aware","able","afraid"],"a":1},{"q":"The report gives no .............. for its main claims","o":["bias","stigma","pressure","evidence"],"a":3},{"q":"Her .............. helped her recover after she failed the exam","o":["resilience","anxiety","pressure","bias"],"a":0},{"q":"He .............. responsibility for the mistake and apologised","o":["made","took","held","did"],"a":1},{"q":"The article is .............. : it does not support either side","o":["biased","mindless","curated","neutral"],"a":3},{"q":"Many students feel .............. pressure in the week before exams","o":["on","at","in","under"],"a":3},{"q":"She has .............. a habit of checking her phone before sleeping","o":["grown","taken","made","developed"],"a":3}]},{"n":2,"title":"Leisure Time","titleAr":"وقت الفراغ","questions":[{"q":"He is very .............. of the time he spends online","o":["relentless","addictive","exhausted","mindful"],"a":3},{"q":"I enjoy .............. football with my friends at the weekend","o":["to play","playing","play","played"],"a":1},{"q":"She decided .............. a new hobby last term","o":["take up","taking up","to take up","took up"],"a":2},{"q":"My parents let me .............. an hour of gaming on Fridays","o":["to have","having","had","have"],"a":3},{"q":"He is interested in .............. how games are designed","o":["learned","learn","learning","to learn"],"a":2},{"q":"He is used to .............. early on school days","o":["gets up","get up","getting up","got up"],"a":2},{"q":"They suggested .............. a walk instead of playing online","o":["to take","take","taking","took"],"a":2},{"q":"She insisted .............. joining the school team","o":["to","at","for","on"],"a":3},{"q":"He lost .............. of time while editing his video","o":["way","path","track","sight"],"a":2},{"q":"On .............. , sport is a better use of free time than scrolling","o":["average","balance","moderation","total"],"a":1},{"q":"The race was long and .............. , but she never stopped","o":["mindful","cognitive","authentic","relentless"],"a":3}]},{"n":3,"title":"Echoes of the Past","titleAr":"أصداء الماضي","questions":[{"q":"The museum's .............. decided how the objects would be shown","o":["dynasty","archive","curator","source"],"a":2},{"q":"Before you share a historical post, .............. the source","o":["represent","conserve","accumulate","verify"],"a":3},{"q":"The exhibition is .............. to visitors who use wheelchairs","o":["submerged","accessible","remarkable","fragile"],"a":1},{"q":"The .............. of the excavation took two years","o":["dynasty","context","devotion","documentation"],"a":3},{"q":"The guide explained the history .............. the visitors","o":["for","to","on","at"],"a":1},{"q":"The museum is located .............. the centre of Alexandria","o":["to","at","in","on"],"a":2},{"q":"The exhibition opens .............. nine o'clock","o":["at","on","by","in"],"a":0},{"q":"The dynasty ruled .............. the thirteenth century","o":["on","at","to","in"],"a":3},{"q":"He is interested .............. the history of his city","o":["in","for","on","at"],"a":0},{"q":"The post went .............. in a single day","o":["chronological","massive","viral","fragile"],"a":2},{"q":"The quotation was taken .............. context and changed its meaning","o":["off of","out of","from of","away of"],"a":1},{"q":"Her .............. to the museum lasted thirty years","o":["devotion","excavation","accuracy","collection"],"a":0},{"q":"The story was handed .............. from one generation to the next","o":["off","over","down","up"],"a":2}]},{"n":4,"title":"The Power of Choice","titleAr":"قوة الاختيار","questions":[{"q":"He .............. for the trick and paid twice the real price","o":["filled","fell","failed","felt"],"a":1},{"q":"We should .............. the amount of food we throw away","o":["expire","resist","purchase","reduce"],"a":3},{"q":"She is .............. to one brand of phone and refuses to change","o":["wasteful","urgent","valuable","loyal"],"a":3},{"q":"The company's .............. appears on every product it makes","o":["leftover","discount","countdown","logo"],"a":3},{"q":"Millions of tonnes of food are .............. every year","o":["wasted","stored","purchased","donated"],"a":0},{"q":"It was the price .............. persuaded him to buy it","o":["whose","what","that","who"],"a":2},{"q":"Never .............. I seen such a crowded sale","o":["had","have","did","has"],"a":1},{"q":"Consumers should keep .............. of how much they spend each month","o":["track","sight","way","path"],"a":0},{"q":"In the long .............. , buying cheap clothes costs more","o":["term","run","time","way"],"a":1},{"q":"The campaign aims to .............. awareness of food waste","o":["raise","rise","lift","arise"],"a":0}]},{"n":5,"title":"The Greenhouse Effect","titleAr":"الاحتباس الحراري","questions":[{"q":"Solar and wind power are .............. sources of energy","o":["alarming","fertile","soluble","renewable"],"a":3},{"q":"The Nile valley has .............. land that produces good crops","o":["alarming","sustainable","fertile","renewable"],"a":2},{"q":"There is a scientific .............. that the planet is warming","o":["fraction","consensus","intensity","habitat"],"a":1},{"q":"Only a small .............. of the country's energy comes from wind","o":["consensus","flood","initiative","fraction"],"a":3},{"q":"Temperatures are rising at an .............. rate","o":["sustainable","alarming","fertile","renewable"],"a":1},{"q":"Governments should .............. action now, not next year","o":["make","do","give","take"],"a":3},{"q":"Everyone can .............. a part in protecting the environment","o":["take","make","do","play"],"a":3},{"q":"We should .............. down on single-use plastic","o":["cut","take","bring","put"],"a":0},{"q":"The storm caused a serious .............. in the north of the country","o":["fraction","consensus","habitat","flood"],"a":3},{"q":"If we do not act now, the problem .............. worse","o":["will get","gets to","would get","got"],"a":0},{"q":"It is the small daily choices .............. make the biggest difference","o":["that","who","what","whose"],"a":0},{"q":"Rising sea levels .............. low-lying cities","o":["threatens to","threatening","threat","threaten"],"a":3}]}]},{"id":"t3","name":"تالتة ثانوي","short":"تالتة ثانوي","units":[{"n":1,"title":"Inside the World of Care","titleAr":"في عالم الرعاية","questions":[{"q":"To ................ is to fall down suddenly because of illness or weakness","o":["collapse","swallow","administer","stitch"],"a":0},{"q":"To ................ something is to take hold of it quickly and strongly","o":["grab","collapse","administer","swallow"],"a":0},{"q":"Your ................ is the front part of your body between the neck and the stomach","o":["scope","pulse","chest","forehead"],"a":2},{"q":"Your ................ is the regular beating of the heart that you can feel on your wrist or neck","o":["urgency","consciousness","chest","pulse"],"a":3},{"q":"The hospital is buzzing with activity-doctors rushing, monitors ................, and patients waiting","o":["beeping","groaning","swallowing","stitching"],"a":0},{"q":"Sarah's first task is ................ medication to her patients","o":["collapsing","swallowing","clutching","administering"],"a":3},{"q":"A construction worker, pale ................ a ghost, clutched his bleeding hand","o":["such","than","so","as"],"a":3},{"q":"I ................ this nurse for five years","o":["have known","know","was knowing","have been knowing"],"a":0},{"q":"The X-rays ................ to the doctor","o":["have been sent","are sending","sent","have sent"],"a":0},{"q":"The team ................ the coin with a flexible scope","o":["removed","did","made","took"],"a":0},{"q":"The ambulance ................ just arrived outside","o":["was","have","is","has"],"a":3},{"q":"The patient ................ the medicine before the nurse came","o":["takes","had taken","is taking","has taken"],"a":1},{"q":"He fell ................ the stairs and broke his leg","o":["down","of","up","for"],"a":0},{"q":"The hospital ................ hundreds of patients since it opened","o":["treated","has treated","is treating","treats"],"a":1},{"q":"There was a sense of ................ in the emergency room","o":["medication","stitch","attention","urgency"],"a":3}]},{"n":2,"title":"The Power of Machines","titleAr":"قوة الآلات","questions":[{"q":"A ................ is a ruling family that holds power for several generations","o":["partnership","dynasty","initiative","artifact"],"a":1},{"q":"Something ................ is complex or advanced in design or technology","o":["offline","sophisticated","automated","household"],"a":1},{"q":"The ................ is the basic work that makes something possible later","o":["groundwork","machinery","infrastructure","efficiency"],"a":0},{"q":"To ................ something is to change it completely and dramatically","o":["right-click","troubleshoot","adopt","revolutionize"],"a":3},{"q":"To ................ an idea is to accept it and start to use it","o":["charge","track","adopt","revolutionize"],"a":2},{"q":"An ................ is an important first step or plan to achieve a goal","o":["initiative","chore","artifact","version"],"a":0},{"q":"The ................ asked her to describe the problem on the phone","o":["dynasty","craft","technician","efficiency"],"a":2},{"q":"The two companies signed a ................ last month. (PARTNER)","o":["partner","partnering","partnership","partnered"],"a":2},{"q":"The manager said that the line ................ at noon in those days","o":["stopped","stopping","has stopped","stops"],"a":0},{"q":"The guide said that the group ................ early that morning","o":["have arrived","had arrived","arrives","arriving"],"a":1},{"q":"The guide told ................ not to touch the statue","o":["we","us","ours","our"],"a":1},{"q":"She asked us ................ the workshop clean","o":["keep","kept","to keep","keeping"],"a":2},{"q":"The customer ................ the technician to update the software","o":["said","talked","spoke","asked"],"a":3},{"q":"He said that the app ................ our sleep the month before","o":["has tracked","tracks","tracking","had tracked"],"a":3},{"q":"She said that they ................ finished the bridge the year before","o":["has","was","had","have"],"a":2}]},{"n":3,"title":"Protect Nature, Protect Future","titleAr":"احمِ الطبيعة، احمِ المستقبل","questions":[{"q":"To ................ is to suffer the worst part of a problem you did not cause","o":["bear the brunt","face the music","take the heat","shoulder the burden"],"a":0},{"q":"The minister had to ................ from the press after his decision","o":["shoulder the burden","take the heat","bear the brunt","face the music"],"a":1},{"q":"To ................ is to take responsibility for something difficult or unpleasant","o":["take the heat","bear the brunt","face the music","shoulder the burden"],"a":3},{"q":"To ................ is to accept the unpleasant results of your actions","o":["shoulder the burden","bear the brunt","take the heat","face the music"],"a":3},{"q":"A ................ is a very long period of dangerously hot weather","o":["equity","phenomenon","forecast","heat wave"],"a":3},{"q":"A ................ is someone who studies or predicts the weather","o":["activist","meteorologist","journalist","engineer"],"a":1},{"q":"The ................ explained on the radio why the storms had started","o":["meteorologist","journalist","activist","engineer"],"a":0},{"q":"The mayor decided to ................ alone and lead the rescue himself","o":["shoulder the burden","take the heat","face the music","bear the brunt"],"a":0},{"q":"Migration ................ the countryside to the cities is increasing every year","o":["from","of","off","out"],"a":0},{"q":"There ................ be a problem with the pipes, but I am not sure","o":["can't","may","must","shouldn't"],"a":1},{"q":"They ................ arrived yet: it is a six-hour drive and they left at noon","o":["should have","can't have","must have","might have"],"a":1},{"q":"I ................ checked the engine before the long drive, instead of setting off at midnight","o":["shouldn't have","should have","must have","can't have"],"a":1},{"q":"The council ................ cut down the trees on the coast; the sand has started to move","o":["can't have","shouldn't have","might have","should have"],"a":1},{"q":"The sea is unusually calm; the storm ................ over, though the forecast warns of more wind tonight","o":["must be","might have","might be","can't have"],"a":2},{"q":"The authorities ................ prepared the drains before the rainy season; the streets are flooded now","o":["should have","shouldn't have","might have","can't have"],"a":0}]},{"n":4,"title":"Marine Life","titleAr":"الحياة البحرية","questions":[{"q":"Something ................ is very bright and strong in colour","o":["coastal","vivid","bleached","fragile"],"a":1},{"q":"An object that is ................ breaks or damages easily","o":["magnificent","fragile","vivid","dedicated"],"a":1},{"q":"To ................ means to grow well and stay healthy","o":["thrive","disrupt","detect","underestimate"],"a":0},{"q":"A ................ surface has lost its colour because of the sun or chemicals","o":["endangered","coastal","bleached","vivid"],"a":2},{"q":"A ................ sound or story is beautiful or sad and stays in your mind","o":["hazardous","non-invasive","haunting","magnificent"],"a":2},{"q":"To ................ means to try very hard to do something difficult","o":["struggle","thrive","coordinate","detect"],"a":0},{"q":"Do not ................ the damage that plastic does to the ocean","o":["disrupt","detect","underestimate","thrive"],"a":2},{"q":"The government turned a blind eye ................ the pollution","o":["on","for","at","to"],"a":3},{"q":"The device saves time. It is a ................ device. (time / save)","o":["time-saving","saving-time","times-saving","time-saved"],"a":0},{"q":"She is a ................ woman who helps every new student","o":["kind hearted","kind-heart","kind-hearted","kindhearted"],"a":2},{"q":"The results ................ next month","o":["are publishing","have published","will publish","will be published"],"a":3},{"q":"The bay ................ quieter since the new rules came in","o":["had become","became","has become","becomes"],"a":2},{"q":"They arrived ................ the harbour at midnight","o":["on","to","by","at"],"a":3},{"q":"Several ................ of fish have disappeared from the bay","o":["spieces","species","specieses","specy"],"a":1},{"q":"They succeeded ................ saving the injured turtle","o":["to","on","in","at"],"a":2}]},{"n":5,"title":"From Muscles to Mindset","titleAr":"من العضلات إلى العقلية","questions":[{"q":"A ................ task is done again and again in the same way","o":["repetitive","competitive","advanced","curious"],"a":0},{"q":"The ................ is all the people who work in a country or a company","o":["judgment","insight","warmth","workforce"],"a":3},{"q":"A ................ is a way of thinking or an attitude about something","o":["passion","risk","mindset","assistant"],"a":2},{"q":"Someone who is ................ is able to compete successfully with others","o":["flawless","lonely","competitive","curious"],"a":2},{"q":"Someone who is ................ has the skills an employer wants to hire","o":["employable","advanced","remote","repetitive"],"a":0},{"q":"Something ................ is at a high level of development","o":["advanced","curious","rapid","lonely"],"a":0},{"q":"The company values ................ between its departments. (COLLABORATE)","o":["collaborative","collaboration","collaboratively","collaborate"],"a":1},{"q":"I will have the plumber ................ the kitchen tap","o":["to repair","repair","repairing","repaired"],"a":1},{"q":"I had my car ................ yesterday","o":["repair","repaired","repairing","to repair"],"a":1},{"q":"He ................ his blood pressure checked every month","o":["has","is having","having","have"],"a":0},{"q":"We had our photos ................ by a professional","o":["taken","take","to take","taking"],"a":0},{"q":"I ................ never worked with such advanced software before","o":["was","did","have","had"],"a":2},{"q":"The meeting lasted ................ two hours","o":["for","at","during","since"],"a":0},{"q":"Digital ................ is now as important as reading and writing","o":["literacy","literally","literal","literate"],"a":0},{"q":"The company moved all its ................ to a larger site outside the city","o":["warmth","manufacturing","judgment","literacy"],"a":1}]},{"n":6,"title":"Let's Hang Out!","titleAr":"هيا نخرج معًا","questions":[{"q":"To ................ means to spend time with friends in a relaxed way","o":["knock over","splash","catch up","hang out"],"a":3},{"q":"A ................ is a move to a higher position at work","o":["promotion","well-being","compromise","disaster"],"a":0},{"q":"A ................ evening is full of energy and activity","o":["dull","lively","helpless","pale"],"a":1},{"q":"Someone who is ................ is friendly and happy to spend time with others","o":["sociable","packed","clumsy","unaware"],"a":0},{"q":"A ................ film is boring and does not hold your attention","o":["dull","lively","glamorous","cheerful"],"a":0},{"q":"Someone who is ................ moves carelessly and often drops things","o":["pale","clumsy","sociable","unbearable"],"a":1},{"q":"Her ................ made the whole evening awkward. (CLUMSY)","o":["clumsily","clumsiness","clumsy","clumsier"],"a":1},{"q":"She asked me ................ I had finished the report","o":["did","what","if","that"],"a":2},{"q":"The receptionist asked if I ................ a reservation","o":["make","had made","making","have made"],"a":1},{"q":"They asked me where I ................ from","o":["come","came","did come","coming"],"a":1},{"q":"\"What is your name?\" The officer ................ what my name was","o":["told","spoke","said","inquired"],"a":3},{"q":"The ................ train left without us. (PACK)","o":["packed","pack","package","packing"],"a":0},{"q":"He waited for the results with great ................. (ANXIOUS)","o":["anxiously","anxiety","anxious","anxiousness"],"a":1},{"q":"He asked me how ................ repair the radio","o":["to","did","for","that"],"a":0},{"q":"Sleep and exercise improve your general ................. (WELL-BEING)","o":["well-being","being","well","well-behaved"],"a":0}]}]}];
+</script>
+<script>
+(function () {
+  "use strict";
+  var LETTERS = ["A", "B", "C", "D"];
+  var state = { screen: "home", gradeId: DATA[0].id, unitN: DATA[0].units[0].n, index: 0, picked: null, answers: [] };
+  var app = document.getElementById("app");
+
+  function gradeById(id) {
+    for (var i = 0; i < DATA.length; i++) if (DATA[i].id === id) return DATA[i];
+    return DATA[0];
+  }
+  function unitByN(g, n) {
+    for (var i = 0; i < g.units.length; i++) if (g.units[i].n === n) return g.units[i];
+    return g.units[0];
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+  function stemHtml(text, small) {
+    var parts = String(text).split(/\.{3,}/);
+    var out = "";
+    for (var i = 0; i < parts.length; i++) {
+      out += esc(parts[i]);
+      if (i < parts.length - 1) out += '<span class="blank" aria-label="blank"></span>';
+    }
+    return '<p class="stem' + (small ? " small" : "") + '" dir="ltr" lang="en">' + out + "</p>";
+  }
+  function totalQuestions() {
+    var n = 0;
+    DATA.forEach(function (g) { g.units.forEach(function (u) { n += u.questions.length; }); });
+    return n;
+  }
+
+  function renderHome() {
+    var g = gradeById(state.gradeId);
+    var html = '<h1>اختبر نفسك في الإنجليزي</h1>' +
+      '<p class="fact">' + totalQuestions() + ' سؤال من كتب مستر أحمد سالم</p>' +
+      '<p class="intro">اختار صفك والوحدة، وجاوب سؤال ورا سؤال. كل إجابة بتتصحح في نفس اللحظة، وفي الآخر بتاخد درجتك.</p>' +
+      '<section><h2>الصف</h2><div class="grades" role="tablist">';
+    DATA.forEach(function (grade) {
+      html += '<button type="button" class="grade" role="tab" data-grade="' + grade.id + '" aria-selected="' +
+        (grade.id === g.id ? "true" : "false") + '">' + esc(grade.name) + "</button>";
+    });
+    html += '</div></section><section><h2>الوحدات</h2><div class="units">';
+    g.units.forEach(function (u) {
+      html += '<button type="button" class="unit" data-unit="' + u.n + '">' +
+        '<span class="unit-top"><span>الوحدة ' + u.n + '</span><span>' + u.questions.length + ' سؤال</span></span>' +
+        '<span class="unit-title" dir="ltr" lang="en">' + esc(u.title) + "</span>" +
+        '<span class="unit-ar">' + esc(u.titleAr) + "</span></button>";
+    });
+    html += "</div></section>";
+    app.innerHTML = html;
+  }
+
+  function renderQuiz() {
+    var g = gradeById(state.gradeId);
+    var u = unitByN(g, state.unitN);
+    var q = u.questions[state.index];
+    var answered = state.picked !== null;
+    var correctSoFar = 0;
+    for (var i = 0; i < u.questions.length; i++) {
+      if (state.answers[i] !== null && state.answers[i] === u.questions[i].a) correctSoFar++;
+    }
+    var html = '<div class="bar"><button type="button" class="back" data-home>الوحدات</button>' +
+      '<span class="counter">سؤال ' + (state.index + 1) + " من " + u.questions.length + "</span>" +
+      '<span class="live">' + correctSoFar + " صح</span></div>" +
+      '<div class="track" aria-hidden="true">';
+    u.questions.forEach(function (item, pos) {
+      var given = state.answers[pos];
+      var cls = given === null || given === undefined ? "" : given === item.a ? " ok" : " no";
+      if (pos === state.index) cls += " now";
+      html += '<span class="seg' + cls + '"></span>';
+    });
+    html += "</div>" + '<div class="qcard">' + stemHtml(q.q) + '<div class="opts">';
+    q.o.forEach(function (option, choice) {
+      var cls = "";
+      if (answered) {
+        if (choice === q.a) cls = " correct";
+        else if (choice === state.picked) cls = " wrong";
+        else cls = " quiet";
+      }
+      html += '<button type="button" class="opt' + cls + '" data-opt="' + choice + '"' +
+        (answered ? " disabled" : "") + ' dir="ltr" lang="en">' +
+        '<span class="letter">' + LETTERS[choice] + "</span>" +
+        '<span class="opt-text">' + esc(option) + "</span>" +
+        (answered && choice === q.a ? '<span class="mark">✓</span>' : "") +
+        (answered && choice === state.picked && choice !== q.a ? '<span class="mark">✕</span>' : "") +
+        "</button>";
+    });
+    html += '</div><div class="feedback" role="status">';
+    if (answered) {
+      html += state.picked === q.a
+        ? '<span class="good">صح</span>'
+        : '<span class="bad">الإجابة الصحيحة ' + LETTERS[q.a] + "</span>";
+    }
+    html += "</div></div>";
+    if (answered) {
+      html += '<button type="button" class="primary" data-next>' +
+        (state.index + 1 < u.questions.length ? "السؤال اللي بعده" : "شوف درجتك") + "</button>";
+    }
+    app.innerHTML = html;
+    window.scrollTo(0, 0);
+  }
+
+  function renderResult() {
+    var g = gradeById(state.gradeId);
+    var u = unitByN(g, state.unitN);
+    var total = u.questions.length;
+    var correct = 0;
+    var wrong = [];
+    u.questions.forEach(function (q, i) {
+      if (state.answers[i] === q.a) correct++;
+      else wrong.push({ q: q, i: i });
+    });
+    var percent = Math.round((correct / total) * 100);
+    var verdict = percent === 100
+      ? "كل الإجابات صح. ماشاء الله."
+      : percent >= 80
+        ? "ممتاز. راجع الغلطات اللي تحت وخلاص."
+        : percent >= 60
+          ? "كويس، بس فيه حاجات محتاجة مراجعة قبل الامتحان."
+          : "محتاج تراجع الوحدة تاني، وبعدها جرّب من جديد.";
+    var html = '<div class="result"><p class="result-label">' + esc(g.short) + " · " + esc(u.titleAr) + "</p>" +
+      '<p class="score">' + correct + "<span> من " + total + "</span></p>" +
+      '<p class="percent">' + percent + "%</p>" +
+      '<p class="verdict">' + verdict + "</p></div>";
+    if (wrong.length) {
+      html += '<section><h2>' + wrong.length + " إجابة غلط</h2>";
+      wrong.forEach(function (item) {
+        var given = state.answers[item.i];
+        html += '<div class="review-item">' + stemHtml(item.q.q, true) +
+          '<p class="review-line" dir="ltr" lang="en"><span class="review-tag correct">✓</span>' +
+          LETTERS[item.q.a] + ". " + esc(item.q.o[item.q.a]) + "</p>";
+        if (typeof given === "number" && given >= 0 && given < item.q.o.length) {
+          html += '<p class="review-line" dir="ltr" lang="en"><span class="review-tag wrong">✕</span>' +
+            LETTERS[given] + ". " + esc(item.q.o[given]) + "</p>";
+        }
+        html += "</div>";
+      });
+      html += "</section>";
+    }
+    html += '<button type="button" class="primary" data-retry>جرّب الوحدة تاني</button>' +
+      '<button type="button" class="secondary" data-home>وحدة تانية</button>';
+    app.innerHTML = html;
+    window.scrollTo(0, 0);
+  }
+
+  function render() {
+    if (state.screen === "quiz") renderQuiz();
+    else if (state.screen === "result") renderResult();
+    else renderHome();
+  }
+
+  function startUnit(n) {
+    var g = gradeById(state.gradeId);
+    var u = unitByN(g, n);
+    state.unitN = u.n;
+    state.index = 0;
+    state.picked = null;
+    state.answers = u.questions.map(function () { return null; });
+    state.screen = "quiz";
+    if (history.replaceState) history.replaceState(null, "", "#/" + g.id + "/" + u.n);
+    render();
+  }
+
+  function goHome() {
+    state.screen = "home";
+    if (history.replaceState) history.replaceState(null, "", location.pathname);
+    render();
+  }
+
+  app.addEventListener("click", function (event) {
+    var el = event.target.closest("button");
+    if (!el) return;
+    if (el.hasAttribute("data-grade")) {
+      state.gradeId = el.getAttribute("data-grade");
+      render();
+      return;
+    }
+    if (el.hasAttribute("data-unit")) {
+      startUnit(Number(el.getAttribute("data-unit")));
+      return;
+    }
+    if (el.hasAttribute("data-opt")) {
+      if (state.picked !== null) return;
+      state.picked = Number(el.getAttribute("data-opt"));
+      state.answers[state.index] = state.picked;
+      render();
+      return;
+    }
+    if (el.hasAttribute("data-next")) {
+      var g = gradeById(state.gradeId);
+      var u = unitByN(g, state.unitN);
+      if (state.index + 1 < u.questions.length) {
+        state.index += 1;
+        state.picked = null;
+        render();
+      } else {
+        state.screen = "result";
+        render();
+      }
+      return;
+    }
+    if (el.hasAttribute("data-retry")) {
+      startUnit(state.unitN);
+      return;
+    }
+    if (el.hasAttribute("data-home")) {
+      goHome();
+    }
+  });
+
+  // deep link: #/gradeId/unitNumber
+  (function boot() {
+    var m = location.hash.match(/^#\/([a-z0-9]+)\/(\d+)$/i);
+    if (m) {
+      for (var i = 0; i < DATA.length; i++) {
+        if (DATA[i].id === m[1]) {
+          state.gradeId = DATA[i].id;
+          startUnit(Number(m[2]));
+          return;
+        }
+      }
+    }
+    render();
+  })();
+})();
+</script>
+</body>
+</html>
