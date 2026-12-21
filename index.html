@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f4efec">
 <title>اختبر نفسك في الإنجليزي — مستر أحمد سالم</title>
 <style>
 :root{
@@ -108,6 +107,13 @@ section:first-of-type{margin-top:22px}
   h1{font-size:30px}
 }
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#f4efec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="اختبر نفسك">
 </head>
 <body>
 <div class="wrap">
@@ -355,6 +361,13 @@ const DATA = [{"id":"b2","name":"تانية بكالوريا","short":"تاني�
     render();
   })();
 })();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
 </script>
 </body>
 </html>
