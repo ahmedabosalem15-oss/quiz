@@ -1,5 +1,5 @@
 /* Service worker: keeps the app usable offline after the first visit. */
-const CACHE = "quiz-v3";
+const CACHE = "quiz-v4";
 const SHELL = [
   "./",
   "./index.html",
