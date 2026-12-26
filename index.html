@@ -124,6 +124,7 @@ h2{margin:0;font-size:15px;font-weight:800;letter-spacing:-.2px}
   font-size:12.5px;font-weight:700;color:var(--ink-2);cursor:pointer;
   display:inline-flex;align-items:center;gap:5px;
 }
+.ghost.end{margin-inline-start:0;margin-inline-end:-12px}
 .qcount{font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.2px}
 .qscore{
   font-size:12px;font-weight:800;color:var(--pen);
@@ -235,7 +236,7 @@ h2{margin:0;font-size:15px;font-weight:800;letter-spacing:-.2px}
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="theme-color" content="#2b2220">
-<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="اختبر نفسك">
 </head>
@@ -262,6 +263,96 @@ const DATA = [{"id":"b2","name":"تانية بكالوريا","short":"تاني�
   var LETTERS = ["A", "B", "C", "D"];
   var state = { screen: "home", gradeId: DATA[0].id, unitN: DATA[0].units[0].n, index: 0, picked: null, answers: [] };
   var app = document.getElementById("app");
+  var restartArmed = false;
+
+  /* ---------- saved progress ---------- */
+  var STORE_KEY = "quiz-progress-v1";
+
+  function storeRead() {
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      var db = raw ? JSON.parse(raw) : null;
+      if (!db || typeof db !== "object" || !db.units) return { units: {}, last: null };
+      return db;
+    } catch (e) { return { units: {}, last: null }; }
+  }
+  function storeWrite(db) {
+    try { window.localStorage.setItem(STORE_KEY, JSON.stringify(db)); } catch (e) {}
+  }
+  function pKey(gradeId, unitN) { return gradeId + ":" + unitN; }
+  function getProgress(gradeId, unitN) {
+    var db = storeRead();
+    return db.units[pKey(gradeId, unitN)] || null;
+  }
+  function scoreOf(u, answers) {
+    var n = 0;
+    for (var i = 0; i < u.questions.length; i++) {
+      if (answers[i] !== null && answers[i] !== undefined && answers[i] === u.questions[i].a) n++;
+    }
+    return n;
+  }
+  function saveProgress() {
+    if (state.screen === "home") return;
+    var g = gradeById(state.gradeId);
+    var u = unitByN(g, state.unitN);
+    var db = storeRead();
+    db.units[pKey(g.id, u.n)] = {
+      gradeId: g.id,
+      unitN: u.n,
+      index: state.index,
+      screen: state.screen,
+      picked: state.picked,
+      answers: state.answers.slice(),
+      score: scoreOf(u, state.answers),
+      total: u.questions.length,
+      updatedAt: Date.now()
+    };
+    db.last = pKey(g.id, u.n);
+    storeWrite(db);
+  }
+  function clearProgress(gradeId, unitN) {
+    var db = storeRead();
+    delete db.units[pKey(gradeId, unitN)];
+    if (db.last === pKey(gradeId, unitN)) db.last = null;
+    storeWrite(db);
+  }
+  function dropLast() {
+    var db = storeRead();
+    db.last = null;
+    storeWrite(db);
+  }
+  function restoreFrom(rec) {
+    if (!rec || !rec.gradeId || !rec.unitN || !rec.answers) return false;
+    var g = gradeById(rec.gradeId);
+    var u = unitByN(g, rec.unitN);
+    if (!u || u.n !== rec.unitN) return false;
+    if (rec.answers.length !== u.questions.length) return false;
+    state.gradeId = g.id;
+    state.unitN = u.n;
+    state.answers = rec.answers.map(function (v) {
+      return typeof v === "number" && v >= 0 && v < 4 ? v : null;
+    });
+    var idx = typeof rec.index === "number" ? rec.index : 0;
+    if (!(idx >= 0 && idx < u.questions.length)) idx = 0;
+    state.index = idx;
+    state.picked = state.answers[idx] === null ? null : state.answers[idx];
+    state.screen = rec.screen === "result" ? "result" : "quiz";
+    return true;
+  }
+  function unitMeta(gradeId, u) {
+    var rec = getProgress(gradeId, u.n);
+    if (rec && rec.answers && rec.answers.length === u.questions.length) {
+      if (rec.screen === "result") {
+        return "خلصت · <b>" + (typeof rec.score === "number" ? rec.score : 0) + "</b> صح";
+      }
+      var done = 0;
+      for (var i = 0; i < rec.answers.length; i++) {
+        if (rec.answers[i] !== null && rec.answers[i] !== undefined) done++;
+      }
+      if (done > 0) return "<b>" + (rec.index + 1) + "</b> من " + u.questions.length;
+    }
+    return "<b>" + u.questions.length + "</b> سؤال";
+  }
 
   function gradeById(id) {
     for (var i = 0; i < DATA.length; i++) if (DATA[i].id === id) return DATA[i];
@@ -331,7 +422,7 @@ const DATA = [{"id":"b2","name":"تانية بكالوريا","short":"تاني�
           '<span class="u-title" dir="ltr" lang="en">' + esc(u.title) + "</span>" +
           '<span class="u-ar">' + esc(u.titleAr) + "</span>" +
         "</span>" +
-        '<span class="u-meta"><b>' + u.questions.length + '</b> سؤال</span>' +
+        '<span class="u-meta">' + unitMeta(g.id, u) + '</span>' +
         "</button></li>";
     });
     html += "</ol></section>";
@@ -348,10 +439,18 @@ const DATA = [{"id":"b2","name":"تانية بكالوريا","short":"تاني�
       if (state.answers[i] !== null && state.answers[i] === u.questions[i].a) correctSoFar++;
     }
 
+    var anyGiven = false;
+    for (var a = 0; a < u.questions.length; a++) {
+      if (state.answers[a] !== null && state.answers[a] !== undefined) { anyGiven = true; break; }
+    }
+
     var html = '<div class="qbar">' +
       '<button type="button" class="ghost" data-home>الوحدات</button>' +
       '<span class="qcount">سؤال ' + (state.index + 1) + " من " + u.questions.length + "</span>" +
-      '<span class="qscore">' + correctSoFar + " صح</span></div>";
+      '<span class="qscore">' + correctSoFar + " صح</span>" +
+      (anyGiven ? '<button type="button" class="ghost end" data-restart>' +
+        (restartArmed ? "متأكد؟" : "من الأول") + '</button>' : "") +
+      "</div>";
 
     html += '<div class="ticks" aria-hidden="true">';
     u.questions.forEach(function (item, pos) {
@@ -459,9 +558,11 @@ const DATA = [{"id":"b2","name":"تانية بكالوريا","short":"تاني�
     if (state.screen === "quiz") renderQuiz();
     else if (state.screen === "result") renderResult();
     else renderHome();
+    saveProgress();
   }
 
   function startUnit(n) {
+    restartArmed = false;
     var g = gradeById(state.gradeId);
     var u = unitByN(g, n);
     state.unitN = u.n;
@@ -469,12 +570,27 @@ const DATA = [{"id":"b2","name":"تانية بكالوريا","short":"تاني�
     state.picked = null;
     state.answers = u.questions.map(function () { return null; });
     state.screen = "quiz";
+    clearProgress(g.id, u.n);
     if (history.replaceState) history.replaceState(null, "", "#/" + g.id + "/" + u.n);
     render();
   }
 
+  function openUnit(n) {
+    var g = gradeById(state.gradeId);
+    var u = unitByN(g, n);
+    var rec = getProgress(g.id, u.n);
+    if (rec && restoreFrom(rec)) {
+      if (history.replaceState) history.replaceState(null, "", "#/" + g.id + "/" + u.n);
+      render();
+      return;
+    }
+    startUnit(n);
+  }
+
   function goHome() {
+    restartArmed = false;
     state.screen = "home";
+    dropLast();
     if (history.replaceState) history.replaceState(null, "", location.pathname);
     render();
   }
@@ -488,8 +604,22 @@ const DATA = [{"id":"b2","name":"تانية بكالوريا","short":"تاني�
       return;
     }
     if (el.hasAttribute("data-unit")) {
-      startUnit(Number(el.getAttribute("data-unit")));
+      openUnit(Number(el.getAttribute("data-unit")));
       return;
+    }
+    if (el.hasAttribute("data-restart")) {
+      if (!restartArmed) {
+        restartArmed = true;
+        render();
+        return;
+      }
+      restartArmed = false;
+      startUnit(state.unitN);
+      return;
+    }
+    if (restartArmed) {
+      restartArmed = false;
+      render();
     }
     if (el.hasAttribute("data-opt")) {
       if (state.picked !== null) return;
@@ -532,10 +662,16 @@ const DATA = [{"id":"b2","name":"تانية بكالوريا","short":"تاني�
       for (var i = 0; i < DATA.length; i++) {
         if (DATA[i].id === m[1]) {
           state.gradeId = DATA[i].id;
-          startUnit(Number(m[2]));
+          openUnit(Number(m[2]));
           return;
         }
       }
+    }
+    var db = storeRead();
+    if (db.last && db.units[db.last] && restoreFrom(db.units[db.last])) {
+      if (history.replaceState) history.replaceState(null, "", "#/" + state.gradeId + "/" + state.unitN);
+      render();
+      return;
     }
     render();
   })();
